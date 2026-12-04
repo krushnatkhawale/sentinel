@@ -6,16 +6,23 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class EurekaRecord {
+    String id;
 
-    private String id;
+    public EurekaRecord(String id, String name, Integer instanceCount) {
+        this.id = id;
+        this.name = name;
+        this.instanceCount = instanceCount;
+    }
 
-    private String name;
+    String name;
+    Integer instanceCount;
 
-    private List<String> status;
+    public String getId() {
+        return id;
+    }
 
-    public EurekaRecord(String i, String k) {
-        id = i;
-        name = k;
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -26,11 +33,11 @@ public class EurekaRecord {
         this.name = name;
     }
 
-    public List<String> getStatus() {
-        return status;
+    public Integer getInstanceCount() {
+        return instanceCount;
     }
 
-    public void setStatus(List<String> status) {
-        this.status = status;
+    public void setInstanceCount(Integer instanceCount) {
+        this.instanceCount = instanceCount;
     }
 }

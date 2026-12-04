@@ -5,8 +5,6 @@ import com.example.backend.model.EurekaRecord;
 import com.example.backend.repository.SamplePerson;
 import com.example.backend.service.SamplePersonService;
 import com.example.views.MainLayout;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -148,8 +146,16 @@ public class HomeView extends Div {
     }
 
     private Component createGrid() {
-        grid = new Grid<EurekaRecord>();
-        grid.setItems(List.of(new EurekaRecord("1", "1"), new EurekaRecord("2", "2"), new EurekaRecord("3", "3")));
+        grid = new Grid<>(EurekaRecord.class, false);
+        grid.addColumn("id");
+        grid.addColumn("name");
+
+        List<EurekaRecord> dataList = dataService.getDataList();
+
+
+        dataService.getEnvironmentList().forEach( env -> grid.addColumn( e -> e.getId() + "-h" ).setHeader( env) );
+
+        grid.setItems( dataList );
         grid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
         grid.addClassNames(LumoUtility.Border.TOP, LumoUtility.BorderColor.CONTRAST_10);
         return grid;

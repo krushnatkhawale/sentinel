@@ -2,9 +2,9 @@ package com.example.backend;
 
 import com.example.backend.model.Eureka;
 import com.example.backend.model.EurekaRecord;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -46,7 +46,7 @@ public class DataService {
         return StreamSupport.stream(application.spliterator(), false)
                 .map(jsonNode -> {
                     System.out.println("JsonNode: " + jsonNode);
-                    return new EurekaRecord(System.currentTimeMillis()+"", "k");
+                    return new EurekaRecord(System.currentTimeMillis()+"-id", jsonNode.get("name").asText(), jsonNode.get("instance").size());
                 })
                 .toList();
     }
